@@ -1,0 +1,19 @@
+{
+  "name": "bibili-skill",
+  "version": "0.1.0",
+  "description": "Lightweight CLI to save Bilibili video subtitles as a dialogue script.",
+  "type": "module",
+  "bin": {
+    "bibili-skill": "./bin/bibili-skill.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify:e2e": "node bin/verify-e2e.js",
+    "verify:asr": "node bin/verify-asr.js",
+    "doctor": "node bin/doctor.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
