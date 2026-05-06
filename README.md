@@ -310,7 +310,6 @@ cid: "..."
 transcript_source: "bilibili-api"
 create_date: "2026-05-06"
 update_date: "2026-05-06"
-description: ""
 ---
 
 # 视频标题
@@ -329,6 +328,8 @@ CID: ...
 
 - 这条评论需要保留
 ```
+
+如果 `cid` 与 `transcript_source` 相同，输出会省略 `cid`，只保留 `transcript_source`。
 
 `transcript_source` 可能是：
 

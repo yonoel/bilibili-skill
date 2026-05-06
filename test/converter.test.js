@@ -55,10 +55,25 @@ test('formatTranscript renders Bilibili subtitle body as dialogue script', () =>
   assert.match(text, /^---\ntitle: "Example Video"/);
   assert.match(text, /^create_date: "\d{4}-\d{2}-\d{2}"/m);
   assert.match(text, /^update_date: "\d{4}-\d{2}-\d{2}"/m);
-  assert.match(text, /^description: ""/m);
+  assert.doesNotMatch(text, /^description:/m);
   assert.doesNotMatch(text, /!\[\]\(/);
   assert.match(text, /\[00:00:00\] 第一句/);
   assert.match(text, /\[00:00:02\] 第二句/);
+});
+
+test('formatTranscript omits cid when it duplicates transcript_source', () => {
+  const text = formatTranscript({
+    title: 'Fallback Video',
+    sourceUrl: 'https://www.bilibili.com/video/BV1xx411c7mD',
+    bvid: 'BV1xx411c7mD',
+    cid: 'volcengine-asr',
+    transcriptSource: 'volcengine-asr',
+    subtitles: [{ from: 0, content: '第一句' }],
+  });
+
+  assert.match(text, /^transcript_source: "volcengine-asr"/m);
+  assert.doesNotMatch(text, /^cid:/m);
+  assert.doesNotMatch(text, /^CID:/m);
 });
 
 test('formatTranscript preserves selected comments when provided', () => {
